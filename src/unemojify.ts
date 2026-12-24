@@ -10,7 +10,7 @@ export const createUnemojify = (data: EmojiData) => {
   /**
    * Convert all emojis in a string to their markdown-encoded counterparts.
    */
-  return (input: string) => {
+  const unemojify = (input: string) => {
     assert.string(input)
 
     const characters = input.match(charRegexMatcher)
@@ -22,6 +22,8 @@ export const createUnemojify = (data: EmojiData) => {
       .map(character => which(character, { markdown: true }) ?? character)
       .join('')
   }
+
+  return unemojify
 }
 
 /**

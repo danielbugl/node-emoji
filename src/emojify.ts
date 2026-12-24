@@ -28,7 +28,7 @@ export const createEmojify = (data: EmojiData) => {
   /**
    * Parse all markdown-encoded emojis in a string.
    */
-  return (
+  const emojify = (
     input: string,
     { fallback, format = name => name }: EmojifyOptions = {},
   ) => {
@@ -55,6 +55,8 @@ export const createEmojify = (data: EmojiData) => {
       return format(part)
     })
   }
+
+  return emojify
 }
 
 /**

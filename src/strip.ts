@@ -14,8 +14,10 @@ export const createStrip = (data: EmojiData) => {
   /**
    * Remove all the emojis from a string.
    */
-  return (input: string, { preserveSpaces }: StripOptions = {}) =>
+  const strip = (input: string, { preserveSpaces }: StripOptions = {}) =>
     replace(input, '', { preserveSpaces })
+
+  return strip
 }
 
 /**

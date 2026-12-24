@@ -14,7 +14,7 @@ export const createWhich = (data: EmojiData) => {
   /**
    * Get an emoji name from an emoji.
    */
-  return (emoji: string, { markdown = false }: WhichOptions = {}) => {
+  const which = (emoji: string, { markdown = false }: WhichOptions = {}) => {
     assert.string(emoji)
     assert.boolean(markdown)
 
@@ -25,6 +25,8 @@ export const createWhich = (data: EmojiData) => {
 
     return markdown ? `:${result.key}:` : result.key
   }
+
+  return which
 }
 
 /**

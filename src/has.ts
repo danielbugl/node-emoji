@@ -3,9 +3,11 @@ import { assert } from '@sindresorhus/is'
 import { EmojiData, defaultEmojiData } from './data.js'
 import { normalizeCode, normalizeName } from './utils.js'
 
-export const createHas =
-  ({ emojiCodesByName, emojiNamesByCode }: EmojiData) =>
-  (codeOrName: string) => {
+export const createHas = ({
+  emojiCodesByName,
+  emojiNamesByCode,
+}: EmojiData) => {
+  const has = (codeOrName: string) => {
     assert.string(codeOrName)
 
     return (
@@ -13,6 +15,9 @@ export const createHas =
       emojiNamesByCode.has(normalizeCode(codeOrName))
     )
   }
+
+  return has
+}
 
 /**
  * Check if this library supports a specific emoji.

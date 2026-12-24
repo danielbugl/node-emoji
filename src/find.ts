@@ -9,9 +9,11 @@ export const createFind = (data: EmojiData) => {
   /**
    * Get the name and character of an emoji.
    */
-  return (codeOrName: string) => {
+  const find = (codeOrName: string) => {
     return findByCode(codeOrName) ?? findByName(codeOrName)
   }
+
+  return find
 }
 
 /**

@@ -23,15 +23,15 @@ export const createReplace = (data: EmojiData) => {
   /**
    * Replace the emojis in a string.
    */
-  return (
+  const replace = (
     input: string,
     replacement: ReplaceReplacement | string,
     { preserveSpaces = false }: ReplaceOptions = {},
   ) => {
-    const replace = asFunction(replacement)
+    const replacer = asFunction(replacement)
 
     assert.string(input)
-    assert.function_(replace)
+    assert.function_(replacer)
     assert.boolean(preserveSpaces)
 
     const characters = input.match(charRegexMatcher)
@@ -50,10 +50,12 @@ export const createReplace = (data: EmojiData) => {
           characters[index + 1] = ''
         }
 
-        return replace(found, index, input)
+        return replacer(found, index, input)
       })
       .join('')
   }
+
+  return replace
 }
 
 /**

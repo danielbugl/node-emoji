@@ -43,6 +43,14 @@ describe('extend', () => {
     expect(custom.has('🫠')).toBe(true)
   })
 
+  it('finds the name of a custom emoji that has a skin tone', () => {
+    const custom = extend({ emojis: [{ code: 'dark_hand', emoji: '🫱🏾' }] })
+
+    expect(custom.which('🫱🏾')).toBe('dark_hand')
+    expect(custom.unemojify('🫱🏾')).toBe(':dark_hand:')
+    expect(custom.which('👍🏾')).toBe('+1')
+  })
+
   it('replaces a built-in emoji with the same code', () => {
     const custom = extend({ emojis: [{ code: 'coffee', emoji: '🍵' }] })
 

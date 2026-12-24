@@ -18,7 +18,8 @@ export const createWhich = (data: EmojiData) => {
     assert.string(emoji)
     assert.boolean(markdown)
 
-    const result = findByCode(skinTone(emoji, 'none'))
+    // Prefer an exact match, as custom emojis may include a skin tone.
+    const result = findByCode(emoji) ?? findByCode(skinTone(emoji, 'none'))
     if (result === undefined) {
       return undefined
     }

@@ -33,6 +33,6 @@ export function normalizeName(name: string) {
   return /:.+:/.test(name) ? name.slice(1, -1) : name
 }
 
-export function randomItem<T>(array: T[]) {
+export function randomItem<T>(array: readonly T[]) {
   return array[Math.floor(Math.random() * array.length)]
 }

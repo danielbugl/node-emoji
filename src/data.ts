@@ -7,12 +7,29 @@ export interface Emoji {
   key: string
 }
 
-export const emojiData = Object.entries(emojilib.lib).map(
-  ([name, { char: emoji }]) => [name, emoji] as const,
-)
+export type EmojiEntry = readonly [name: string, emoji: string]
 
-export const emojiCodesByName = new Map(emojiData)
+/**
+ * The lookup tables backing one set of emoji APIs.
+ */
+export interface EmojiData {
+  emojiCodesByName: Map<string, string>
+  emojiData: readonly EmojiEntry[]
+  emojiNamesByCode: Map<string, string>
+}
 
-export const emojiNamesByCode = new Map(
-  emojiData.map(([name, emoji]) => [normalizeCode(emoji), name]),
+function createEmojiData(entries: readonly EmojiEntry[]): EmojiData {
+  return {
+    emojiCodesByName: new Map(entries),
+    emojiData: entries,
+    emojiNamesByCode: new Map(
+      entries.map(([name, emoji]) => [normalizeCode(emoji), name]),
+    ),
+  }
+}
+
+export const defaultEmojiData = createEmojiData(
+  Object.entries(emojilib.lib).map(
+    ([name, { char: emoji }]) => [name, emoji] as const,
+  ),
 )

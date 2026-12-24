@@ -63,6 +63,9 @@ emoji.strip('I ❤️ coffee!') // 'I coffee!'
 emoji.unemojify('🍕 for 💃') // ':pizza: for :dancer:'
 
 emoji.which('🦄') // 'unicorn'
+
+const custom = emoji.extend({ emojis: [{ code: 'yeehaw', emoji: '🤠' }] })
+custom.emojify('I :heart: :yeehaw:!') // 'I ❤️ 🤠!'
 ```
 
 ## API
@@ -83,6 +86,41 @@ import * as emoji from 'node-emoji'
 
 console.log(emoji.emojify('The :unicorn: is a fictitious animal.'))
 // 'The 🦄 is a fictitious animal.'
+```
+
+### emoji.extend(options)
+
+Create a new set of all the APIs below whose dictionary is the built-in one plus your own emojis.
+The built-in exports such as `emoji.emojify` are not changed, so different parts of a project can use different dictionaries.
+
+Parameters:
+
+1. **`options`**:
+   - **`emojis`** (`{ code: string, emoji: string }[]`): The emojis to add.
+     `code` is the name used in `:code:` and may only contain letters, digits, `_`, `-` and `+`.
+     An emoji whose `code` already exists replaces the built-in one.
+     If its character is already known, `which`, `unemojify` and `replace` keep using the built-in name for it.
+
+The returned object has its own `emojify`, `find`, `get`, `has`, `random`, `replace`, `search`, `strip`, `unemojify` and `which`, plus an `extend` to add more emojis on top of it.
+
+```js
+import * as emoji from 'node-emoji'
+
+const custom = emoji.extend({
+  emojis: [
+    { code: 'yeehaw', emoji: '🤠' },
+    { code: 'melting_face', emoji: '🫠' },
+  ],
+})
+
+console.log(custom.emojify('Hot day :yeehaw: :melting_face:'))
+// 'Hot day 🤠 🫠'
+
+console.log(custom.which('🫠'))
+// 'melting_face'
+
+console.log(emoji.get('yeehaw'))
+// undefined
 ```
 
 ### emoji.find(emoji)

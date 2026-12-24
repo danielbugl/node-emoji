@@ -1,6 +1,7 @@
 import is from '@sindresorhus/is'
 
-import { findByName } from './findByName.js'
+import { EmojiData, defaultEmojiData } from './data.js'
+import { createFindByName } from './findByName.js'
 import { asFunction, normalizeName } from './utils.js'
 
 export type EmojifyFormat = (
@@ -21,30 +22,42 @@ export interface EmojifyOptions {
   format?: EmojifyFormat
 }
 
+export const createEmojify = (data: EmojiData) => {
+  const findByName = createFindByName(data)
+
+  /**
+   * Parse all markdown-encoded emojis in a string.
+   */
+  return (
+    input: string,
+    { fallback, format = name => name }: EmojifyOptions = {},
+  ) => {
+    const fallbackFunction =
+      fallback === undefined ? fallback : asFunction(fallback)
+
+    is.assert.string(input)
+    is.assert.any(
+      [is.default.undefined, is.default.function_],
+      fallbackFunction,
+    )
+    is.assert.function_(format)
+
+    return input.replace(/:[\w\-+]+:/g, part => {
+      const found = findByName(part)
+      if (found) {
+        return format(found.emoji, part, input)
+      }
+
+      if (fallbackFunction) {
+        return format(fallbackFunction(normalizeName(part)))
+      }
+
+      return format(part)
+    })
+  }
+}
+
 /**
  * Parse all markdown-encoded emojis in a string.
  */
-export const emojify = (
-  input: string,
-  { fallback, format = name => name }: EmojifyOptions = {},
-) => {
-  const fallbackFunction =
-    fallback === undefined ? fallback : asFunction(fallback)
-
-  is.assert.string(input)
-  is.assert.any([is.default.undefined, is.default.function_], fallbackFunction)
-  is.assert.function_(format)
-
-  return input.replace(/:[\w\-+]+:/g, part => {
-    const found = findByName(part)
-    if (found) {
-      return format(found.emoji, part, input)
-    }
-
-    if (fallbackFunction) {
-      return format(fallbackFunction(normalizeName(part)))
-    }
-
-    return format(part)
-  })
-}
+export const emojify = createEmojify(defaultEmojiData)

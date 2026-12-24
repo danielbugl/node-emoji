@@ -1,4 +1,5 @@
-import { replace } from './replace.js'
+import { EmojiData, defaultEmojiData } from './data.js'
+import { createReplace } from './replace.js'
 
 export interface StripOptions {
   /**
@@ -7,8 +8,17 @@ export interface StripOptions {
   preserveSpaces?: boolean
 }
 
+export const createStrip = (data: EmojiData) => {
+  const replace = createReplace(data)
+
+  /**
+   * Remove all the emojis from a string.
+   */
+  return (input: string, { preserveSpaces }: StripOptions = {}) =>
+    replace(input, '', { preserveSpaces })
+}
+
 /**
  * Remove all the emojis from a string.
  */
-export const strip = (input: string, { preserveSpaces }: StripOptions = {}) =>
-  replace(input, '', { preserveSpaces })
+export const strip = createStrip(defaultEmojiData)
